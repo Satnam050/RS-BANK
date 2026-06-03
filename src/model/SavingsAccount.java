@@ -6,7 +6,11 @@ public class SavingsAccount extends  Account{
 
     private static final int minBalance = 3000;
 
-   public boolean canDeduct(double amt){
+    public SavingsAccount(double initialDeposit) {
+        super(initialDeposit);
+    }
+
+    public boolean canDeduct(double amt){
        return !(this.getBalance() - amt < minBalance);
    }
 

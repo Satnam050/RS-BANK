@@ -18,7 +18,21 @@ public abstract class Account {
 
     private final int accNo;
 
+    public int getAccNo(){
+        return this.accNo;
+    }
+
     private double balance;
+
+    public Account(double initialDeposit){
+
+        System.out.println("super constructor called");
+        this.balance+=initialDeposit;
+        totalAccounts+=1;
+        this.accNo=currAccNoAvailable++;
+        this.transactionHistory = new ArrayList<>(10);
+
+    }
 
 
     public double getBalance() {
@@ -28,20 +42,10 @@ public abstract class Account {
         this.balance-=amt;
     }
 
-
-
     private ArrayList<Transaction> transactionHistory;
 
 
     //public constructor so that it can be called outside package as well
-    public Account(){
-
-        totalAccounts+=1;
-        this.accNo=currAccNoAvailable++;
-        this.balance=0;
-        this.transactionHistory = new ArrayList<>(10);
-
-    }
 
 
     //withdraw
